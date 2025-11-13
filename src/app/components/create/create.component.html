@@ -1,0 +1,48 @@
+<div class="container" *ngIf="proyecto">
+
+    <h2>{{titulo}}</h2>
+    <div class="message success" *ngIf="status == 'success'">
+        El proyecto se guardó existosamente, puedes <a [routerLink]="['/proyecto', save_proyecto._id]">verlo aquí</a>
+    </div>
+
+    <form #proyectoForm="ngForm" (ngSubmit)="onSubmit(proyectoForm)">
+        <p>
+            <label for="nombre">Nombre</label>
+            <input type="text" name="nombre" #name="ngModel" [(ngModel)]="proyecto.nombre" required />
+            <span class="form_error" *ngIf="name.touched && !name.valid">
+                El nombre es obligatorio
+            </span>
+
+        </p>
+
+        <p>
+            <label for="semestre">Semestre</label>
+            <textarea name="semestre" #semestre="ngModel" [(ngModel)]="proyecto.semestre"></textarea>
+        </p>
+
+        <p>
+            <label for="materia">Materia</label>
+            <input type="text" name="materia" #materia="ngModel" [(ngModel)]="proyecto.materia" />
+        </p>
+
+        <p>
+            <label for="anio">Años</label>
+            <input type="number" name="anio" #anio="ngModel" [(ngModel)]="proyecto.anio" />
+        </p>
+
+        <p>
+            <label for="imagen">Imagen del proyecto</label>
+            <span class="imagen" *ngIf="proyecto.imagen" style="float:none;">
+                <img src="{{url+'get-image/'+proyecto.imagen}}" style="width:100px;" />
+            </span><br />
+            <input type="file" name="imagen" placeholder="Subir imagen" (change)="fileChangeEvent($event)" />
+        </p>
+
+
+        <input type="submit" value="Enviar" [disabled]="!proyectoForm.form.valid" />
+
+    </form>
+
+
+
+</div>

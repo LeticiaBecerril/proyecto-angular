@@ -1,0 +1,15 @@
+
+<div class="container" *ngIf="project">
+
+	<div class="image" *ngIf="project.imagen">
+		<img src="{{url+'get-image/'+project.imagen}}"/>
+	</div>
+	<div class="data">
+		<h1>{{project.nombre}}</h1>
+		<h3>{{project.materia}}</h3>
+		<p> <a href= "#" class="button-edit">Editar</a>
+                    <a href= "#" class="button-delete">Borrar</a>
+		</p>
+	</div>
+</div>
+

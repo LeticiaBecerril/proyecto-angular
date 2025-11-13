@@ -1,0 +1,15 @@
+<div class="container">
+	
+<ul>
+	<li *ngFor="let proyecti of proyectos" class="project">
+		<a [routerLink]="['/proyecto', proyecti._id]">
+			<div class="imagen">
+   		    <img src="{{url+'get-image/'+proyecti.imagen}}"*ngIf="proyecti.imagen"/>
+	        </div>
+	   <h3>{{proyecti.nombre}}</h3>
+	   <p>{{proyecti.semestre}}</p>
+			</a>
+		</li>
+	</ul>
+
+</div>
